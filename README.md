@@ -25,7 +25,7 @@ CreditBridge is a revenue-generating mobile platform that empowers users to unde
 
 ## 👥 Team
 
-**Duration:** 8 weeks (March - April 2025)
+**Duration:** 3 weeks (Oct - Nov 2025)
 
 ### Team Lead
 - **Kiruthigaa K** - Team Lead & Lead UX Designer
@@ -160,7 +160,7 @@ This project is for portfolio and educational purposes. All design concepts and 
 ## 📞 Contact
 
 **Team Lead:** Kiruthigaa K  
-**Project Duration:** 8 weeks  
+**Project Duration:** 3 weeks  
 **Year:** 2025
 
 ---
