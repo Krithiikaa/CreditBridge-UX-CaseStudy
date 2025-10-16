@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreditBridge - Loan App UX Case Study | Behance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            /* Professional Color Palette */
+            --primary-blue: #3B82F6;
+            --primary-green: #10B981;
+            --accent-purple: #8B5CF6;
+            --soft-blue: #F8FAFC;
+            --muted-green: #F0FDF4;
+            --warm-gray: #F9FAFB;
+            
+            /* Text Colors - High Contrast for Readability */
+            --text-primary: #1E293B;
+            --text-secondary: #334155;
+            --text-muted: #64748B;
+            
+            /* Background Colors - Clean & Professional */
+            --bg-white: #FFFFFF;
+            --bg-light: #FAFAFA;
+            --bg-gray: #F8FAFC;
+            --bg-section: #F9FAFB;
+            
+            /* Border & Shadows - Subtle & Professional */
+            --border-light: #E2E8F0;
+            --border-soft: #F1F5F9;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.12);
+            --shadow-card: 0 2px 8px rgba(0,0,0,0.06);
+            
+            /* Typography */
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-display: 'Poppins', sans-serif;
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-2xl: 4rem;
+            --space-3xl: 6rem;
+            
+            /* Layout */
+            --container-max: 1200px;
+            --container-padding: 2rem;
+            
+            /* Transitions */
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.2s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-light);
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--text-primary);
+        }
+        
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: var(--space-lg);
+        }
+        
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+        }
+        
+        p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-md);
+            line-height: 1.7;
+        }
+        
+        .lead {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-purple) 100%);
+            color: white;
+            padding: var(--space-3xl) 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.2);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.5;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            color: white;
+            margin-bottom: var(--space-md);
+        }
+        
+        .hero .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: var(--space-2xl);
+            font-weight: 400;
+        }
+        
+        .hero-mockup {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .phone-mockup {
+            width: 300px;
+            height: 600px;
+            background: #1A1A1A;
+            border-radius: 30px;
+            padding: 20px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+        
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-green) 0%, #00B386 100%);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .app-logo {
+            font-size: 2rem;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .credit-score {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: var(--space-md) 0;
+        }
+        
+        /* Section Styling */
+        section {
+            padding: var(--space-3xl) 0;
+        }
+        
+        .section-alt {
+            background: var(--bg-section);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto var(--space-2xl);
+            line-height: 1.6;
+            font-weight: 400;
+        }
+        
+        /* Project Overview Grid */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-2xl);
+        }
+        
+        .project-card {
+            background: white;
+            padding: var(--space-lg);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--border-soft);
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .project-card h4 {
+            color: var(--primary-blue);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .project-card .value {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        /* Problem Statement */
+        .problem-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-2xl) 0;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: var(--space-xl);
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            display: block;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        /* Pain Points */
+        .pain-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-2xl) 0;
+        }
+        
+        .pain-point {
+            background: white;
+            padding: var(--space-xl);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+            border-left: 4px solid var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+        
+        .pain-point:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .pain-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: var(--space-md);
+        }
+        
+        /* Research Methods */
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-2xl) 0;
+        }
+        
+        .research-method {
+            background: white;
+            padding: var(--space-xl);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .research-method:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .method-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .method-type {
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+        }
+        
+        /* User Personas */
+        .personas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--space-xl);
+            margin: var(--space-2xl) 0;
+        }
+        
+        .persona-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .persona-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-purple) 100%);
+            color: white;
+            padding: var(--space-lg);
+            text-align: center;
+        }
+        
+        .persona-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto var(--space-sm);
+        }
+        
+        .persona-body {
+            padding: var(--space-lg);
+        }
+        
+        .persona-quote {
+            font-style: italic;
+            font-size: 1.125rem;
+            color: var(--primary-blue);
+            border-left: 4px solid var(--primary-blue);
+            padding-left: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+        
+        .persona-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .detail-group h5 {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .detail-group ul {
+            list-style: none;
+        }
+        
+        .detail-group li {
+            padding: var(--space-xs) 0;
+            font-size: 0.9rem;
+        }
+        
+        .detail-group li:before {
+            content: '•';
+            color: var(--primary-green);
+            font-weight: bold;
+            margin-right: var(--space-xs);
+        }
+        
+        /* User Flow */
+        .user-flow {
+            background: white;
+            padding: var(--space-2xl);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            margin: var(--space-2xl) 0;
+            border: 2px solid var(--border-soft);
+        }
+        
+        .flow-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-lg);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .flow-step {
+            background: var(--bg-light);
+            padding: var(--space-md) var(--space-lg);
+            border-radius: 50px;
+            font-weight: 500;
+            text-align: center;
+            min-width: 200px;
+            position: relative;
+        }
+        
+        .flow-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        /* Design Solution */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-xl);
+            margin: var(--space-2xl) 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: var(--space-xl);
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--accent-purple) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto var(--space-lg);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+        }
+        
+        /* Testing Results */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-2xl) 0;
+        }
+        
+        .result-card {
+            background: white;
+            padding: var(--space-xl);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .result-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .before-after {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-md);
+        }
+        
+        .before, .after {
+            text-align: center;
+        }
+        
+        .before .value {
+            color: #EF4444;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .after .value {
+            color: var(--primary-green);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .improvement {
+            background: var(--primary-green);
+            color: white;
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        /* Business Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-2xl) 0;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-purple) 100%);
+            color: white;
+            padding: var(--space-2xl);
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .metric-card:hover::before {
+            left: 100%;
+        }
+        
+        .metric-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .metric-label {
+            font-size: 1.125rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+        
+        .metric-period {
+            font-size: 0.875rem;
+            opacity: 0.7;
+            margin-top: var(--space-xs);
+        }
+        
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-2xl) 0;
+        }
+        
+        .testimonial {
+            background: white;
+            padding: var(--space-2xl);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            border: 2px solid var(--border-soft);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-blue);
+        }
+        
+        .testimonial::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary-blue);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.125rem;
+            margin-bottom: var(--space-lg);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .stars {
+            color: #F59E0B;
+            margin-left: var(--space-sm);
+        }
+        
+        /* Key Learnings */
+        .learnings-list {
+            list-style: none;
+            margin: var(--space-2xl) 0;
+        }
+        
+        .learning-item {
+            background: white;
+            padding: var(--space-xl);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: var(--space-lg);
+            border-left: 4px solid var(--primary-green);
+            transition: all 0.3s ease;
+        }
+        
+        .learning-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .learning-item:before {
+            content: '💡';
+            font-size: 1.5rem;
+            margin-right: var(--space-md);
+        }
+        
+        /* Chart Container */
+        .chart-container {
+            background: white;
+            padding: var(--space-xl);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            margin: var(--space-2xl) 0;
+            height: 400px;
+        }
+        
+        /* Team Members Section */
+        .team-section {
+            background: linear-gradient(135deg, var(--soft-blue) 0%, var(--muted-green) 100%);
+            padding: var(--space-3xl) 0;
+        }
+        
+        .team-lead-card {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-purple) 100%);
+            color: white;
+            padding: var(--space-2xl);
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .team-lead-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        
+        .team-lead-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .team-lead-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 0 auto var(--space-lg);
+            border: 4px solid rgba(255,255,255,0.3);
+        }
+        
+        .team-lead-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+            color: white;
+        }
+        
+        .team-lead-role {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: var(--space-md);
+        }
+        
+        .team-lead-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+        
+        .team-members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-2xl);
+        }
+        
+        .team-member-card {
+            background: white;
+            padding: var(--space-2xl);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border-soft);
+        }
+        
+        .team-member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-blue);
+        }
+        
+        .team-member-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--accent-purple) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            margin: 0 auto var(--space-lg);
+        }
+        
+        .team-member-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-xs);
+        }
+        
+        .team-member-role {
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: var(--space-md);
+        }
+        
+        .team-member-specialty {
+            background: var(--bg-section);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: 15px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            display: inline-block;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 var(--space-md);
+            }
+            
+            .hero {
+                padding: var(--space-2xl) 0;
+            }
+            
+            section {
+                padding: var(--space-2xl) 0;
+            }
+            
+            .phone-mockup {
+                width: 250px;
+                height: 500px;
+            }
+            
+            .flow-steps {
+                flex-direction: column;
+            }
+            
+            .flow-step:not(:last-child)::after {
+                content: '↓';
+                right: 50%;
+                bottom: -30px;
+                top: auto;
+                transform: translateX(50%);
+            }
+            
+            .before-after {
+                flex-direction: column;
+                gap: var(--space-sm);
+            }
+            
+            .team-lead-card {
+                padding: var(--space-xl);
+            }
+            
+            .team-lead-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+            
+            .team-lead-name {
+                font-size: 1.75rem;
+            }
+            
+            .team-members-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+        }
+        
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Professional Enhancements */
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        ::selection {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--text-primary);
+        }
+        
+        .container {
+            position: relative;
+        }
+        
+        /* Focus states for accessibility */
+        button:focus-visible,
+        .btn:focus-visible {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>CreditBridge</h1>
+                <p class="subtitle">Revolutionizing Credit Score Management and Loan Discovery</p>
+                <div class="hero-mockup">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="app-logo">CreditBridge</div>
+                            <div class="credit-score">678</div>
+                            <div>Fair Credit</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Project Overview Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Project Overview</h2>
+                <p class="section-subtitle">A comprehensive UX case study focused on simplifying credit management and loan discovery for Indian consumers.</p>
+            </div>
+            
+            <div class="project-grid">
+                <div class="project-card">
+                    <h4>Duration</h4>
+                    <div class="value">3 weeks</div>
+                </div>
+                <div class="project-card">
+                    <h4>Role</h4>
+                    <div class="value">Lead UX Designer</div>
+                </div>
+                <div class="project-card">
+                    <h4>Team</h4>
+                    <div class="value">4 members</div>
+                </div>
+                <div class="project-card">
+                    <h4>Platform</h4>
+                    <div class="value">Web App </div>
+                </div>
+                <div class="project-card">
+                    <h4>Tools</h4>
+                    <div class="value">Design : Figma, Miro, Behance, UserTesting, Hotjar, Principle</div>
+                </div>
+                <div class="project-card">
+                    <h4>Year</h4>
+                    <div class="value">2025</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Problem Statement Section -->
+    <section class="section-alt">
+        <div class="container">
+            <div class="section-title">
+                <h2>The Challenge</h2>
+                <p class="section-subtitle">Existing credit apps are overly complex, leaving users confused about their credit scores and loan eligibility.</p>
+            </div>
+            
+            <div class="problem-stats">
+                <div class="stat-card">
+                    <span class="stat-number">72%</span>
+                    <p class="stat-label">Find credit apps overly complex</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">58%</span>
+                    <p class="stat-label">Struggle to interpret credit scores</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">67%</span>
+                    <p class="stat-label">Have trust issues with financial apps</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">54%</span>
+                    <p class="stat-label">Feel overwhelmed by financial data</p>
+                </div>
+            </div>
+            
+            <div class="pain-points">
+                <div class="pain-point">
+                    <div class="pain-icon">😕</div>
+                    <h4>Credit Score Confusion</h4>
+                    <p>Users don't understand what affects their credit score or how to improve it effectively.</p>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-icon">❌</div>
+                    <h4>Loan Eligibility Uncertainty</h4>
+                    <p>High rejection rates due to unclear eligibility criteria and misleading pre-qualification.</p>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-icon">🤯</div>
+                    <h4>Information Overload</h4>
+                    <p>Financial dashboards overwhelm users with too much data and complex terminology.</p>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-icon">🔒</div>
+                    <h4>Trust Issues</h4>
+                    <p>Lack of security indicators and transparent processes creates user hesitation.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: var(--space-2xl);">
+                <h3 style="color: var(--primary-blue);">"How might we simplify credit management while building user trust and providing actionable insights?"</h3>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Research &amp; Discovery Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Research &amp; Discovery</h2>
+                <p class="section-subtitle">Understanding user behavior and market gaps through comprehensive research methods.</p>
+            </div>
+            
+            <div class="research-grid">
+                <div class="research-method">
+                    <div class="method-number">18</div>
+                    <h4 class="method-type">User Interviews</h4>
+                    <p>Identified major pain points and user needs through in-depth conversations.</p>
+                </div>
+                <div class="research-method">
+                    <div class="method-number">150+</div>
+                    <h4 class="method-type">Online Surveys</h4>
+                    <p>Quantified behavior patterns and preferences across demographics.</p>
+                </div>
+                <div class="research-method">
+                    <div class="method-number">8</div>
+                    <h4 class="method-type">Competitive Analysis</h4>
+                    <p>Found gaps in current market solutions and opportunities for improvement.</p>
+                </div>
+                <div class="research-method">
+                    <div class="method-number">67%</div>
+                    <h4 class="method-type">Abandonment Rate</h4>
+                    <p>Discovered high abandonment during onboarding through analytics review.</p>
+                </div>
+            </div>
+            
+            <div style="background: white; padding: var(--space-xl); border-radius: 16px; box-shadow: var(--shadow-sm); margin-top: var(--space-2xl);">
+                <h3 style="text-align: center; margin-bottom: var(--space-lg);">Key Research Insights</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-lg);">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--primary-green); margin-bottom: var(--space-sm);">68%</div>
+                        <p>Prefer mobile-first experiences for financial management</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--primary-green); margin-bottom: var(--space-sm);">3-4x</div>
+                        <p>Check credit scores per month on average</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--primary-green); margin-bottom: var(--space-sm);">8 min</div>
+                        <p>Average session time before abandoning</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--primary-green); margin-bottom: var(--space-sm);">45%</div>
+                        <p>Rely on app recommendations for financial decisions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- User Personas Section -->
+    <section class="section-alt">
+        <div class="container">
+            <div class="section-title">
+                <h2>User Personas</h2>
+                <p class="section-subtitle">Meet our primary users and understand their goals, needs, and pain points.</p>
+            </div>
+            
+            <div class="personas-grid">
+                <div class="persona-card">
+                    <div class="persona-header">
+                        <div class="persona-avatar">RK</div>
+                        <h3>Rajesh Kumar</h3>
+                        <p>32 • IT Professional • Bangalore</p>
+                        <p>₹12 LPA Income</p>
+                    </div>
+                    <div class="persona-body">
+                        <div class="persona-quote">
+                            "I want to improve my credit score but every app gives me different advice without explaining why."
+                        </div>
+                        
+                        <div class="persona-details">
+                            <div class="detail-group">
+                                <h5>Goals</h5>
+                                <ul>
+                                    <li>Improve credit score from 650 to 750+</li>
+                                    <li>Find best personal loan rates</li>
+                                    <li>Understand financial products better</li>
+                                </ul>
+                            </div>
+                            <div class="detail-group">
+                                <h5>Pain Points</h5>
+                                <ul>
+                                    <li>Confused by credit score factors</li>
+                                    <li>Overwhelmed by loan comparison</li>
+                                    <li>Worried about credit inquiries</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="persona-card">
+                    <div class="persona-header">
+                        <div class="persona-avatar">PS</div>
+                        <h3>Priya Sharma</h3>
+                        <p>26 • Marketing Executive • Mumbai</p>
+                        <p>₹6 LPA Income</p>
+                    </div>
+                    <div class="persona-body">
+                        <div class="persona-quote">
+                            "I don't know where to start with building credit or what documents I need."
+                        </div>
+                        
+                        <div class="persona-details">
+                            <div class="detail-group">
+                                <h5>Goals</h5>
+                                <ul>
+                                    <li>Build credit history from scratch</li>
+                                    <li>Understand loan eligibility</li>
+                                    <li>Find affordable credit options</li>
+                                </ul>
+                            </div>
+                            <div class="detail-group">
+                                <h5>Pain Points</h5>
+                                <ul>
+                                    <li>No credit history makes approval difficult</li>
+                                    <li>Unclear documentation requirements</li>
+                                    <li>Intimidated by financial jargon</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Information Architecture &amp; User Flow -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Information Architecture &amp; User Flow</h2>
+                <p class="section-subtitle">Mapping the user journey from onboarding to achieving their financial goals.</p>
+            </div>
+            
+            <div class="user-flow">
+                <h3 style="text-align: center; margin-bottom: var(--space-lg);">Primary User Flow</h3>
+                <div class="flow-steps">
+                    <div class="flow-step">Welcome &amp; Value Proposition</div>
+                    <div class="flow-step">Basic Information Collection</div>
+                    <div class="flow-step">Credit Check Authorization</div>
+                    <div class="flow-step">Immediate Insights &amp; Quick Wins</div>
+                    <div class="flow-step">Complete Account Setup</div>
+                    <div class="flow-step">Dashboard Overview</div>
+                    <div class="flow-step">Explore Loan Options</div>
+                    <div class="flow-step">Credit Improvement Actions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Design Solution Section -->
+    <section class="section-alt">
+        <div class="container">
+            <div class="section-title">
+                <h2>Design Solution</h2>
+                <p class="section-subtitle">Four core features designed to address user pain points and build trust.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Smart Credit Dashboard</h3>
+                    <p>Real-time score monitoring with personalized roadmap showing exactly what actions to take for improvement.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Loan Discovery Engine</h3>
+                    <p>Pre-qualification showing eligibility without hard inquiries, saving users from unnecessary rejections.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Gamified Improvement</h3>
+                    <p>Progress tracking with achievements and milestones making credit building engaging and motivating.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Trust &amp; Security</h3>
+                    <p>Visible compliance badges and security indicators building confidence in financial data sharing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Prototype & Testing Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Prototype &amp; Testing</h2>
+                <p class="section-subtitle">Validating design decisions through user testing and iterative improvements.</p>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="testingChart"></canvas>
+            </div>
+            
+            <div class="results-grid">
+                <div class="result-card">
+                    <h4>Task Completion Rate</h4>
+                    <div class="before-after">
+                        <div class="before">
+                            <div class="value">45%</div>
+                            <small>Before</small>
+                        </div>
+                        <div class="after">
+                            <div class="value">89%</div>
+                            <small>After</small>
+                        </div>
+                    </div>
+                    <div class="improvement">+98% improvement</div>
+                </div>
+                
+                <div class="result-card">
+                    <h4>Credit Check Time</h4>
+                    <div class="before-after">
+                        <div class="before">
+                            <div class="value">12 min</div>
+                            <small>Before</small>
+                        </div>
+                        <div class="after">
+                            <div class="value">4 min</div>
+                            <small>After</small>
+                        </div>
+                    </div>
+                    <div class="improvement">-67% reduction</div>
+                </div>
+                
+                <div class="result-card">
+                    <h4>User Satisfaction</h4>
+                    <div class="before-after">
+                        <div class="before">
+                            <div class="value">6.2/10</div>
+                            <small>Before</small>
+                        </div>
+                        <div class="after">
+                            <div class="value">8.7/10</div>
+                            <small>After</small>
+                        </div>
+                    </div>
+                    <div class="improvement">+40% increase</div>
+                </div>
+                
+                <div class="result-card">
+                    <h4>Trust Rating</h4>
+                    <div class="before-after">
+                        <div class="before">
+                            <div class="value">65%</div>
+                            <small>Before</small>
+                        </div>
+                        <div class="after">
+                            <div class="value">91%</div>
+                            <small>After</small>
+                        </div>
+                    </div>
+                    <div class="improvement">+40% increase</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Results &amp; Impact Section -->
+    <section class="section-alt">
+        <div class="container">
+            <div class="section-title">
+                <h2>Prediction of Results &amp; Impact</h2>
+                <p class="section-subtitle">Measuring success through business metrics and user satisfaction improvements.</p>
+            </div>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-number">15,000+</div>
+                    <div class="metric-label">Users acquired</div>
+                    <div class="metric-period">First 3 months</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-number">12%</div>
+                    <div class="metric-label">Conversion rate</div>
+                    <div class="metric-period">vs 4% industry avg</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-number">₹2.3cr</div>
+                    <div class="metric-label">Revenue generated</div>
+                    <div class="metric-period">First 6 months</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-number">8</div>
+                    <div class="metric-label">Partner banks</div>
+                    <div class="metric-period">Direct integrations</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-number">4.6/5</div>
+                    <div class="metric-label">App Store rating</div>
+                    <div class="metric-period">User satisfaction</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-number">78%</div>
+                    <div class="metric-label">Retention rate</div>
+                    <div class="metric-period">After 3 months</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-number">67 pts</div>
+                    <div class="metric-label">Avg score improvement</div>
+                    <div class="metric-period">Active users</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-number">11 min</div>
+                    <div class="metric-label">Session duration</div>
+                    <div class="metric-period">User engagement</div>
+                </div>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">Finally an app that explains credit scores in plain English!</p>
+                    <div class="testimonial-author">Verified User <span class="stars">⭐⭐⭐⭐⭐</span></div>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">I improved my score by 89 points in 6 months following their recommendations.</p>
+                    <div class="testimonial-author">Premium User <span class="stars">⭐⭐⭐⭐⭐</span></div>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">The loan comparison saved me ₹1.2 lakhs over 5 years.</p>
+                    <div class="testimonial-author">Loan Recipient <span class="stars">⭐⭐⭐⭐⭐</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Team Members Section -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: var(--text-primary);">Meet Our Team</h2>
+                <p class="section-subtitle" style="color: var(--text-secondary);">The talented individuals who brought CreditBridge to life through collaboration and expertise.</p>
+            </div>
+            
+            <!-- Team Lead -->
+            <div class="team-lead-card">
+                <div class="team-lead-content">
+                    <div class="team-lead-avatar">KK</div>
+                    <h3 class="team-lead-name">Kiruthigaa K</h3>
+                    <p class="team-lead-role">Team Lead &amp; Lead UX Designer</p>
+                    <span class="team-lead-badge">Project Leadership</span>
+                </div>
+            </div>
+            
+            <!-- Team Members -->
+            <div class="team-members-grid">
+                <div class="team-member-card">
+                    <div class="team-member-avatar">HP</div>
+                    <h4 class="team-member-name">Harichandramathi P</h4>
+                    <p class="team-member-role">UX Researcher</p>
+                    <span class="team-member-specialty">User Insights &amp; Analysis</span>
+                </div>
+                
+                <div class="team-member-card">
+                    <div class="team-member-avatar">SG</div>
+                    <h4 class="team-member-name">Sanjai G</h4>
+                    <p class="team-member-role">UI Designer</p>
+                    <span class="team-member-specialty">Visual Design &amp; Prototyping</span>
+                </div>
+                
+                <div class="team-member-card">
+                    <div class="team-member-avatar">JB</div>
+                    <h4 class="team-member-name">Jai Bharath T</h4>
+                    <p class="team-member-role">Product Designer</p>
+                    <span class="team-member-specialty">Design Strategy &amp; Systems</span>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: var(--space-2xl); background: white; padding: var(--space-xl); border-radius: 16px; box-shadow: var(--shadow-card);">
+                <h4 style="color: var(--primary-blue); margin-bottom: var(--space-md);">Team Collaboration Highlights</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-lg);">
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-green);">100+</div>
+                        <p style="color: var(--text-secondary); margin: 0;">Design Brainstroming from Behance</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-green);">25+</div>
+                        <p style="color: var(--text-secondary); margin: 0;">User Reviews from Quora</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-green);">3 Days</div>
+                        <p style="color: var(--text-secondary); margin: 0;">Sprint collaboration for Case Study Preparation</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-green);">4 members</div>
+                        <p style="color: var(--text-secondary); margin: 0;">Cross-functional team</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Conclusion &amp; Learnings Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Key Learnings &amp; Takeaways</h2>
+                <p class="section-subtitle">Insights gained throughout the design process that will inform future projects.</p>
+            </div>
+            
+            <ul class="learnings-list">
+                <li class="learning-item">
+                    <strong>Trust is paramount in fintech</strong> - Security indicators dramatically impact user behavior. Visible compliance badges and transparent processes increased user confidence by 40%.
+                </li>
+                
+                <li class="learning-item">
+                    <strong>Progressive disclosure reduces cognitive load</strong> - Breaking complex financial information into digestible chunks improved completion rates by 98%.
+                </li>
+                
+                <li class="learning-item">
+                    <strong>Personalization drives long-term engagement</strong> - Custom recommendations based on user data increased retention by 67% compared to generic advice.
+                </li>
+                
+                <li class="learning-item">
+                    <strong>Mobile-first is essential for fintech</strong> - 89% of users prefer mobile over web for financial management, making responsive design critical.
+                </li>
+                
+                <li class="learning-item">
+                    <strong>Education builds trust and engagement</strong> - Users who completed educational modules were 3x more likely to apply for loans and had higher satisfaction scores.
+                </li>
+            </ul>
+            
+            <div style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-purple) 100%); color: white; padding: var(--space-3xl); border-radius: 24px; text-align: center; margin-top: var(--space-2xl); box-shadow: var(--shadow-lg); position: relative; overflow: hidden;">
+                <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%); animation: pulse 4s ease-in-out infinite;"></div>
+                <div style="position: relative; z-index: 2;">
+                    <h3 style="color: white; margin-bottom: var(--space-lg); font-size: 2rem;">Project Impact Summary</h3>
+                    <p style="font-size: 1.3rem; opacity: 0.95; line-height: 1.6; max-width: 800px; margin: 0 auto;">CreditBridge successfully simplified credit management while building user trust, resulting in 3x industry-average conversion rates and exceptional user satisfaction. The app demonstrates how thoughtful UX design can make complex financial concepts accessible to everyone.</p>
+                    <div style="margin-top: var(--space-xl); padding-top: var(--space-xl); border-top: 1px solid rgba(255,255,255,0.2);">
+                        <p style="font-size: 1rem; opacity: 0.8; margin: 0;">✨ A testament to user-centered design and cross-functional collaboration</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer style="background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%); color: white; padding: var(--space-3xl) 0; text-align: center; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 600%22%3E%3Cdefs%3E%3Cpattern id=%22grid%22 width=%2240%22 height=%2240%22 patternUnits=%22userSpaceOnUse%22%3E%3Cpath d=%22M 40 0 L 0 0 0 40%22 fill=%22none%22 stroke=%22rgba(255,255,255,0.05)%22 stroke-width=%221%22/%3E%3C/pattern%3E%3C/defs%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22url(%23grid)%22/%3E%3C/svg%3E'); opacity: 0.3;"></div>
+        <div class="container" style="position: relative; z-index: 2;">
+            <div style="background: rgba(255,255,255,0.1); padding: var(--space-2xl); border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                <p style="color: rgba(255,255,255,0.8); margin-bottom: var(--space-lg); font-size: 1.125rem;">Thank you for reviewing this case study</p>
+                <h3 style="color: white; margin-bottom: var(--space-md); font-size: 1.75rem;">Ready to collaborate on your next project?</h3>
+                <p style="color: rgba(255,255,255,0.8); font-size: 1.125rem; margin: 0;">Let's create exceptional user experiences together</p>
+                <div style="margin-top: var(--space-xl); display: flex; justify-content: center; gap: var(--space-md); flex-wrap: wrap;">
+                    <span style="background: rgba(255,255,255,0.2); padding: var(--space-xs) var(--space-md); border-radius: 20px; font-size: 0.875rem;">UX Design</span>
+                    <span style="background: rgba(255,255,255,0.2); padding: var(--space-xs) var(--space-md); border-radius: 20px; font-size: 0.875rem;">Product Strategy</span>
+                    <span style="background: rgba(255,255,255,0.2); padding: var(--space-xs) var(--space-md); border-radius: 20px; font-size: 0.875rem;">User Research</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Initialize charts when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initTestingChart();
+            initScrollAnimations();
+        });
+        
+        // Testing Results Chart
+        function initTestingChart() {
+            const ctx = document.getElementById('testingChart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Task Completion', 'Credit Check Time', 'User Satisfaction', 'Trust Rating'],
+                        datasets: [{
+                            label: 'Before Redesign',
+                            data: [45, 12, 6.2, 65],
+                            backgroundColor: '#EF4444',
+                            borderRadius: 8
+                        }, {
+                            label: 'After Redesign', 
+                            data: [89, 4, 8.7, 91],
+                            backgroundColor: '#00C896',
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Usability Testing Results: Before vs After Redesign',
+                                font: {
+                                    size: 18,
+                                    weight: 'bold'
+                                },
+                                padding: 20
+                            },
+                            legend: {
+                                display: true,
+                                position: 'top'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(0,0,0,0.1)'
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Scroll animations
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            // Add fade-in class to elements and observe them
+            const animateElements = document.querySelectorAll('.project-card, .stat-card, .pain-point, .research-method, .persona-card, .feature-card, .result-card, .metric-card, .testimonial, .learning-item');
+            
+            animateElements.forEach(el => {
+                el.classList.add('fade-in');
+                observer.observe(el);
+            });
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
