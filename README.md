@@ -3,7 +3,7 @@
 > **Revolutionizing Credit Score Management and Loan Discovery**  
 > A comprehensive UX case study showcasing user-centered design principles in fintech
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)](https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/54f8f3de79aa28920078fd84cb244c08/b04357ab-eab7-4ead-b163-ad7a52e8a8d5/index.html)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)](https://krithiikaa.github.io/CreditBridge-UX-CaseStudy/)
 [![Project Status](https://img.shields.io/badge/Status-Completed-success)]()
 [![Design System](https://img.shields.io/badge/Design-System-blue)]()
 
@@ -46,7 +46,7 @@ CreditBridge is a revenue-generating mobile platform that empowers users to unde
 
 ## 🚀 Live Demo
 
-**[View Live Case Study →](https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/54f8f3de79aa28920078fd84cb244c08/b04357ab-eab7-4ead-b163-ad7a52e8a8d5/index.html)**
+**[View Live Case Study →](https://krithiikaa.github.io/CreditBridge-UX-CaseStudy/)**
 
 The case study is deployed as a single-page application with smooth scrolling navigation and responsive design.
 
